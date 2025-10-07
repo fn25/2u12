@@ -1,15 +1,10 @@
 import { pool } from '../config/db.js';
-
-// Content validation function
 const validateContent = (content) => {
     return content && content.trim().length >= 3 && content.trim().length <= 1000;
 };
-
 export const createComment = async (commentData) => {
     try {
         const { content, post_id, user_id } = commentData;
-        
-        // Validation
         if (!validateContent(content)) {
             throw new Error('Comment content must be between 3 and 1000 characters long');
         }
@@ -17,11 +12,9 @@ export const createComment = async (commentData) => {
         if (!post_id) {
             throw new Error('Post ID is required');
         }
-        
         if (!user_id) {
             throw new Error('User ID is required');
         }
-        
         const query = `
             INSERT INTO comments (content, post_id, user_id)
             VALUES ($1, $2, $3)
@@ -176,7 +169,7 @@ export const updateComment = async (id, updateData) => {
     try {
         const { content } = updateData;
         
-        // Validation
+        
         if (!validateContent(content)) {
             throw new Error('Comment content must be between 3 and 1000 characters long');
         }
